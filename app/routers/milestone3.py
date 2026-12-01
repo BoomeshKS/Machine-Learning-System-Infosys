@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import Project, RiskAssessment, SwotAnalysis, FeasibilityAssessment
 
-from app.services.recommendation_service import generate_recommendations
+from app.services.recommendation_service import generate_recommendations, generate_improvement_roadmap
 
 
 router  = APIRouter(
@@ -39,4 +39,31 @@ def create_recommendations(project_id: int, db: Session = Depends(get_db)):
         "status": "success",
         "message": " Strategic Recommendations generated successfully",
         "data": recommendations
+    }
+
+
+@router.post("/projects/{project_id}/roadmap")
+def create_roadmap(project_id: int, db: Session = Depends(get_db)):
+    
+    project = require_project(db, project_id)
+    risk, swot, feasibility = get_latest_assessments(db, project_id)
+
+    if not risk or not swot or not feasibility:
+        raise HTTPException(status_code=400, detail="Missing assessments for the project")
+
+    recommendations = generate_recommendations(project, risk, swot, feasibility)
+
+    mitigation = {
+        "recommendations": recommendations
+    }
+
+
+
+    roadmap = generate_improvement_roadmap(project, risk, swot, feasibility, recommendations, mitigation)
+
+    return {
+        "project_id": project_id,
+        "status": "success",
+        "message": "Improvement Roadmap generated successfully",
+        "data": roadmap
     }
