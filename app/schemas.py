@@ -62,3 +62,17 @@ class FeasibilityOut(BaseModel):
     explanation: str
     created_at: datetime
     model_config = ConfigDict(from_attributes=True)
+
+
+class EarlyWarningOut(BaseModel):
+    id: int
+    project_id: int
+    risk_assessment_id: int
+    overall_risk_score: float
+    warning_level: str
+    failure_factors: float
+    warnings: list[str]
+    preventive_actions: list[str]
+    prediction_source: str
+    created_at: datetime
+    model_config = ConfigDict(from_attributes=True)

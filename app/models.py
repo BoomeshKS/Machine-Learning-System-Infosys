@@ -102,3 +102,28 @@ class MarketAnalysis(Base):
         DateTime(timezone=True),
         server_default=func.now()
     )
+
+
+class EarlyWarningAssessment(Base):
+    
+    __tablename__ = "early_warning_assessments"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id"), index=True)
+
+    risk_assessment_id: Mapped[int] = mapped_column(ForeignKey("risk_assessments.id"))
+
+    overall_risk_score: Mapped[float] = mapped_column(Float)
+
+    warning_level: Mapped[str] = mapped_column(String(30))
+
+    failure_factors: Mapped[list] = mapped_column(JSON)
+
+    warnings: Mapped[list] = mapped_column(JSON)
+
+    preventive_actions: Mapped[list] = mapped_column(JSON)
+
+    prediction_source: Mapped[str] = mapped_column(String(30), default="rules_based")
+
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)

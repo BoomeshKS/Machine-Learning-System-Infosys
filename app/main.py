@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.database import Base, engine
-from app.routers import projects, milestone2
+from app.routers import projects, milestone2, milestone3, milestone4
 
 Base.metadata.create_all(bind=engine)
 
@@ -21,6 +21,8 @@ app.add_middleware(
 
 app.include_router(projects.router, prefix="/api")
 app.include_router(milestone2.router, prefix="/api")
+app.include_router(milestone3.router, prefix="/api")
+app.include_router(milestone4.router, prefix="/api")
 
 @app.get("/")
 def root():
