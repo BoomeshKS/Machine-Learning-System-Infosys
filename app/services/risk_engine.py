@@ -31,5 +31,5 @@ def calculate_risk(data: RiskInput) -> dict:
         "overall_risk_score": overall,
         "risk_level": level,
         "success_probability_indicator": round(100 - overall, 2),
-        "input_data": d,
+        "input_data": data.model_dump(),
     }

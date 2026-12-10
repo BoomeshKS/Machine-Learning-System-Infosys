@@ -1,6 +1,7 @@
 # Early Warning Service
 # Financial, Market, Technical, Operational, Competition
 
+from app.services.ml_prediction_service import predict_project_risk
 
 def generate_early_warning(risk):
     risk_categories = {
@@ -30,28 +31,20 @@ def generate_early_warning(risk):
             warnings.append(f"Moderate {category.lower()} category with a score of ({score}/100).")
             preventive_actions.append(f"Monitor and manage {category} risks.")
 
-    overall = risk.overall_risk_score
+    ml_result = predict_project_risk(risk.input_data)
 
-    if overall >= 70:
-        level = "Critical"
-    elif overall >= 50:
-        level = "High"  
-    elif overall >= 30:
-        level = "Moderate"
-    else:
-        level = "Low"
+    warning_level = ml_result["warning_level"]
 
-    if not warnings:
-        warnings.append("No major risks warnings detected.")
-
-    if not preventive_actions:
-        preventive_actions.append("No preventive actions required.")
+    warnings.append(
+        f"Random forest predicts {warning_level} project risk",
+        f"with {ml_result['confidence']}% model confidence."
+    )
 
     return {
-        "overall_risk_score": overall,
-        "warning_level": level,
+        "overall_risk_score": risk.overall_risk_score,
+        "warning_level": warning_level,
         "failure_factors": failure_factors,
         "warnings": warnings,
         "preventive_actions": preventive_actions,
-        "prediction_source": "rules_based"
+        "prediction_source": "random_forest"
     }
