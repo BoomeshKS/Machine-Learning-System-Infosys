@@ -76,3 +76,12 @@ class EarlyWarningOut(BaseModel):
     prediction_source: str
     created_at: datetime
     model_config = ConfigDict(from_attributes=True)
+
+class WhatIfScenarioInput(BaseModel):
+    budget_adequacy: Optional[int] = Field(ge=1, le=5)
+    market_validation: Optional[int] = Field(ge=1, le=5)
+    technical_readiness: Optional[int] = Field(ge=1, le=5)
+    team_experience: Optional[int] = Field(ge=1, le=5)
+    resource_availability: Optional[int] = Field(ge=1, le=5)
+    competition_intensity: Optional[int] = Field(ge=1, le=5)
+    regulatory_complexity: Optional[int] = Field(ge=1, le=5)
